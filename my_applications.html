@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+  <h1>My Applications</h1>
+
+  {% if applications|length == 0 %}
+    <p class="empty-state">You haven't applied to any properties yet.</p>
+  {% else %}
+  <table class="admin-table">
+    <thead>
+      <tr><th>Property</th><th>Move-in Date</th><th>Submitted</th></tr>
+    </thead>
+    <tbody>
+      {% for a in applications %}
+      <tr>
+        <td>{{ a.property.title }} ({{ a.property.city }})</td>
+        <td>{{ a.move_in_date }}</td>
+        <td>{{ a.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="back-link">← Browse more listings</a>
+{% endblock %}
